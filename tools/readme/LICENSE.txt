@@ -1,0 +1,9 @@
+The drawings in this folder are not under the licence of the dataset.
+
+hero.html, hero.js, type.html, tiles.html, map.html and map.js draw the top hat, the globe, the map and the tiles. They belong
+to Ringmast4r: you may read them and learn from them, but please don't use the drawings for anything else.
+
+The Python scripts here may be used the way the dataset may: freely, with credit (see LICENSE at the top of the repository).
+The files in data/ are what facts.py counted in the dataset, and they come under the dataset's licence. data/land-2048.png is
+a land mask made from Natural Earth's 10m countries (naturalearthdata.com), which is in the public domain. three.js and the
+typefaces in vendor/ come with their own licences, which are next to them.

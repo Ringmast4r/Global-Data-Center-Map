@@ -1,0 +1,661 @@
+{
+ "facilities": 18110,
+ "raw": 25757,
+ "duplicates_removed": 7647,
+ "operators": 4180,
+ "countries": 152,
+ "country_spellings": 345,
+ "no_country_named": 483,
+ "located": 6131,
+ "places": 3701,
+ "located_share": 33.9,
+ "status": {
+  "Planned": 829,
+  "Operating": 571,
+  "Canceled": 9
+ },
+ "with_power": 801,
+ "filled": {
+  "name": 18110,
+  "company": 18082,
+  "country": 17847,
+  "address": 16282,
+  "street": 9336,
+  "city": 9336,
+  "zip": 6918,
+  "state": 6288,
+  "city_coords": 6131,
+  "status": 1409,
+  "capacity_mw": 801
+ },
+ "top_countries": [
+  [
+   "United States",
+   8818
+  ],
+  [
+   "United Kingdom",
+   747
+  ],
+  [
+   "Germany",
+   585
+  ],
+  [
+   "France",
+   558
+  ],
+  [
+   "China",
+   548
+  ],
+  [
+   "Netherlands",
+   493
+  ],
+  [
+   "Canada",
+   464
+  ],
+  [
+   "Australia",
+   396
+  ],
+  [
+   "India",
+   343
+  ],
+  [
+   "Brazil",
+   298
+  ],
+  [
+   "Japan",
+   252
+  ],
+  [
+   "Italy",
+   250
+  ],
+  [
+   "Spain",
+   240
+  ],
+  [
+   "Indonesia",
+   193
+  ],
+  [
+   "Switzerland",
+   178
+  ]
+ ],
+ "top_operators": [
+  [
+   "Amazon AWS",
+   533
+  ],
+  [
+   "Equinix",
+   482
+  ],
+  [
+   "Lumen",
+   403
+  ],
+  [
+   "China Telecom",
+   316
+  ],
+  [
+   "Zenlayer",
+   309
+  ],
+  [
+   "Digital Realty",
+   299
+  ],
+  [
+   "DataBank",
+   217
+  ],
+  [
+   "Google",
+   205
+  ],
+  [
+   "Microsoft",
+   188
+  ],
+  [
+   "Digital Realty Trust",
+   164
+  ],
+  [
+   "Vantage Data Centers",
+   160
+  ],
+  [
+   "Csquare",
+   150
+  ]
+ ],
+ "top_places": [
+  {
+   "lat": 51.5074,
+   "lon": -0.1278,
+   "n": 95,
+   "city": "London",
+   "country": "United Kingdom"
+  },
+  {
+   "lat": 50.1109,
+   "lon": 8.6821,
+   "n": 77,
+   "city": "Frankfurt",
+   "country": "Germany"
+  },
+  {
+   "lat": -1.3521,
+   "lon": 103.8198,
+   "n": 74,
+   "city": "Singapore",
+   "country": "Singapore"
+  },
+  {
+   "lat": 52.3676,
+   "lon": 4.9041,
+   "n": 65,
+   "city": "Amsterdam",
+   "country": "Netherlands"
+  },
+  {
+   "lat": 22.3193,
+   "lon": 114.1694,
+   "n": 61,
+   "city": "Kong",
+   "country": "Hong Kong"
+  },
+  {
+   "lat": 40.7128,
+   "lon": -74.006,
+   "n": 57,
+   "city": "New",
+   "country": "United States"
+  },
+  {
+   "lat": 41.8781,
+   "lon": -87.6298,
+   "n": 55,
+   "city": "Chicago",
+   "country": "United States"
+  },
+  {
+   "lat": 32.7767,
+   "lon": -96.797,
+   "n": 55,
+   "city": "Dallas",
+   "country": "United States"
+  },
+  {
+   "lat": 37.3541,
+   "lon": -121.9552,
+   "n": 55,
+   "city": "Santa",
+   "country": "United States"
+  },
+  {
+   "lat": 39.0438,
+   "lon": -77.4874,
+   "n": 54,
+   "city": "Ashburn",
+   "country": "United States"
+  },
+  {
+   "lat": 53.3498,
+   "lon": -6.2603,
+   "n": 47,
+   "city": "Dublin",
+   "country": "Ireland"
+  },
+  {
+   "lat": 35.6762,
+   "lon": 139.6503,
+   "n": 44,
+   "city": "Tokyo",
+   "country": "Japan"
+  },
+  {
+   "lat": 33.749,
+   "lon": -84.388,
+   "n": 40,
+   "city": "Atlanta",
+   "country": "United States"
+  },
+  {
+   "lat": 25.7617,
+   "lon": -80.1918,
+   "n": 38,
+   "city": "Miami",
+   "country": "United States"
+  },
+  {
+   "lat": 34.0522,
+   "lon": -118.2437,
+   "n": 37,
+   "city": "Los",
+   "country": "United States"
+  },
+  {
+   "lat": 29.7604,
+   "lon": -95.3698,
+   "n": 36,
+   "city": "Houston",
+   "country": "United States"
+  },
+  {
+   "lat": -33.8688,
+   "lon": 151.2093,
+   "n": 36,
+   "city": "Sydney",
+   "country": "Australia"
+  },
+  {
+   "lat": 19.076,
+   "lon": 72.8777,
+   "n": 34,
+   "city": "Mumbai",
+   "country": "India"
+  },
+  {
+   "lat": -37.8136,
+   "lon": 144.9631,
+   "n": 33,
+   "city": "Melbourne",
+   "country": "Australia"
+  },
+  {
+   "lat": 48.8566,
+   "lon": 2.3522,
+   "n": 33,
+   "city": "Paris",
+   "country": "France"
+  },
+  {
+   "lat": 55.7558,
+   "lon": 37.6173,
+   "n": 30,
+   "city": "Moscow",
+   "country": "Russia"
+  },
+  {
+   "lat": 33.4484,
+   "lon": -112.074,
+   "n": 29,
+   "city": "Phoenix",
+   "country": "United States"
+  },
+  {
+   "lat": 37.3382,
+   "lon": -121.8863,
+   "n": 28,
+   "city": "San",
+   "country": "United States"
+  },
+  {
+   "lat": 30.2672,
+   "lon": -97.7431,
+   "n": 28,
+   "city": "Austin",
+   "country": "United States"
+  },
+  {
+   "lat": 59.3293,
+   "lon": 18.0686,
+   "n": 28,
+   "city": "Stockholm",
+   "country": "Sweden"
+  },
+  {
+   "lat": 43.6532,
+   "lon": -79.3832,
+   "n": 26,
+   "city": "Toronto",
+   "country": "Canada"
+  },
+  {
+   "lat": 36.1699,
+   "lon": -115.1398,
+   "n": 26,
+   "city": "Las",
+   "country": "United States"
+  },
+  {
+   "lat": 40.4168,
+   "lon": -3.7038,
+   "n": 25,
+   "city": "Madrid",
+   "country": "Spain"
+  },
+  {
+   "lat": 39.9612,
+   "lon": -82.9988,
+   "n": 25,
+   "city": "Columbus",
+   "country": "United States"
+  },
+  {
+   "lat": 38.9072,
+   "lon": -77.0369,
+   "n": 24,
+   "city": "Washington",
+   "country": "United States"
+  },
+  {
+   "lat": 53.4808,
+   "lon": -2.2426,
+   "n": 23,
+   "city": "Manchester",
+   "country": "United Kingdom"
+  },
+  {
+   "lat": -27.4698,
+   "lon": 153.0251,
+   "n": 22,
+   "city": "Brisbane",
+   "country": "Australia"
+  },
+  {
+   "lat": 43.6047,
+   "lon": 1.4442,
+   "n": 22,
+   "city": "Toulouse",
+   "country": "France"
+  },
+  {
+   "lat": 45.4642,
+   "lon": 9.19,
+   "n": 22,
+   "city": "Milan",
+   "country": "Italy"
+  },
+  {
+   "lat": 32.7157,
+   "lon": -117.1611,
+   "n": 21,
+   "city": "San",
+   "country": "United States"
+  },
+  {
+   "lat": 31.2304,
+   "lon": 121.4737,
+   "n": 21,
+   "city": "Shanghai",
+   "country": "China"
+  },
+  {
+   "lat": 29.4241,
+   "lon": -98.4936,
+   "n": 19,
+   "city": "San",
+   "country": "United States"
+  },
+  {
+   "lat": 51.5105,
+   "lon": -0.595,
+   "n": 19,
+   "city": "Slough",
+   "country": "United Kingdom"
+  },
+  {
+   "lat": 52.52,
+   "lon": 13.405,
+   "n": 19,
+   "city": "Berlin",
+   "country": "Germany"
+  },
+  {
+   "lat": 39.7392,
+   "lon": -104.9903,
+   "n": 18,
+   "city": "Denver",
+   "country": "United States"
+  }
+ ],
+ "files": [
+  {
+   "file": "datacenters.csv",
+   "format": "CSV",
+   "for": "Excel, Google Sheets, pandas",
+   "bytes": 1737599,
+   "records": 18110
+  },
+  {
+   "file": "datacenters.xlsx",
+   "format": "Excel",
+   "for": "Bold headers, columns sized to fit",
+   "bytes": 1018882,
+   "records": 18110
+  },
+  {
+   "file": "datacenters.json",
+   "format": "JSON",
+   "for": "The full record, with the coordinates",
+   "bytes": 4921869,
+   "records": 18110
+  },
+  {
+   "file": "datacenters.geojson",
+   "format": "GeoJSON",
+   "for": "QGIS, Mapbox, ArcGIS, Leaflet",
+   "bytes": 1655194,
+   "records": 6131
+  },
+  {
+   "file": "datacenters.kml",
+   "format": "KML",
+   "for": "Google Earth, Google Maps",
+   "bytes": 1123972,
+   "records": 6131
+  },
+  {
+   "file": "datacenters.tsv",
+   "format": "TSV",
+   "for": "Tab-separated, for scripts",
+   "bytes": 1719881,
+   "records": 18110
+  },
+  {
+   "file": "datacenters.xml",
+   "format": "XML",
+   "for": "Structured markup",
+   "bytes": 4619493,
+   "records": 18110
+  },
+  {
+   "file": "datacenters.db",
+   "format": "SQLite",
+   "for": "Ask it in SQL, no server needed",
+   "bytes": 2015232,
+   "records": 18110
+  },
+  {
+   "file": "datacenters.parquet",
+   "format": "Parquet",
+   "for": "Columns, for analytics",
+   "bytes": 845183,
+   "records": 18110
+  },
+  {
+   "file": "datacenters.sql",
+   "format": "SQL",
+   "for": "CREATE TABLE and INSERT statements",
+   "bytes": 3904181,
+   "records": 18110
+  },
+  {
+   "file": "datacenters.yaml",
+   "format": "YAML",
+   "for": "Structured, easy to read",
+   "bytes": 3203707,
+   "records": 18110
+  },
+  {
+   "file": "datacenters-table.md",
+   "format": "Markdown",
+   "for": "The whole list, readable on GitHub",
+   "bytes": 1374938,
+   "records": 18110
+  },
+  {
+   "file": "datacenters_raw.json",
+   "format": "JSON (raw)",
+   "for": "Everything collected, before duplicates were removed",
+   "bytes": 5364859,
+   "records": 25757
+  }
+ ],
+ "country_names": {
+  "AE": "United Arab Emirates",
+  "AF": "Afghanistan",
+  "AL": "Albania",
+  "AM": "Armenia",
+  "AO": "Angola",
+  "AR": "Argentina",
+  "AT": "Austria",
+  "AU": "Australia",
+  "BA": "Bosnia and Herzegovina",
+  "BD": "Bangladesh",
+  "BE": "Belgium",
+  "BF": "Burkina Faso",
+  "BG": "Bulgaria",
+  "BH": "Bahrain",
+  "BJ": "Benin",
+  "BO": "Bolivia, Plurinational State of",
+  "BR": "Brazil",
+  "BW": "Botswana",
+  "BY": "Belarus",
+  "CA": "Canada",
+  "CD": "Congo, The Democratic Republic of the",
+  "CG": "Congo",
+  "CH": "Switzerland",
+  "CI": "Côte d'Ivoire",
+  "CL": "Chile",
+  "CM": "Cameroon",
+  "CN": "China",
+  "CO": "Colombia",
+  "CR": "Costa Rica",
+  "CV": "Cabo Verde",
+  "CY": "Cyprus",
+  "CZ": "Czechia",
+  "DE": "Germany",
+  "DJ": "Djibouti",
+  "DK": "Denmark",
+  "DO": "Dominican Republic",
+  "DZ": "Algeria",
+  "EC": "Ecuador",
+  "EE": "Estonia",
+  "ES": "Spain",
+  "ET": "Ethiopia",
+  "FI": "Finland",
+  "FR": "France",
+  "GA": "Gabon",
+  "GB": "United Kingdom",
+  "GE": "Georgia",
+  "GG": "Guernsey",
+  "GH": "Ghana",
+  "GI": "Gibraltar",
+  "GL": "Greenland",
+  "GM": "Gambia",
+  "GN": "Guinea",
+  "GQ": "Equatorial Guinea",
+  "GR": "Greece",
+  "GU": "Guam",
+  "GW": "Guinea-Bissau",
+  "HK": "Hong Kong",
+  "HR": "Croatia",
+  "HU": "Hungary",
+  "ID": "Indonesia",
+  "IE": "Ireland",
+  "IM": "Isle of Man",
+  "IN": "India",
+  "IQ": "Iraq",
+  "IS": "Iceland",
+  "IT": "Italy",
+  "JE": "Jersey",
+  "JO": "Jordan",
+  "JP": "Japan",
+  "KE": "Kenya",
+  "KR": "South Korea",
+  "KW": "Kuwait",
+  "LI": "Liechtenstein",
+  "LK": "Sri Lanka",
+  "LR": "Liberia",
+  "LT": "Lithuania",
+  "LU": "Luxembourg",
+  "LV": "Latvia",
+  "LY": "Libya",
+  "MA": "Morocco",
+  "MC": "Monaco",
+  "MD": "Moldova, Republic of",
+  "MG": "Madagascar",
+  "MK": "North Macedonia",
+  "ML": "Mali",
+  "MM": "Myanmar",
+  "MR": "Mauritania",
+  "MT": "Malta",
+  "MU": "Mauritius",
+  "MW": "Malawi",
+  "MX": "Mexico",
+  "MY": "Malaysia",
+  "MZ": "Mozambique",
+  "NA": "Namibia",
+  "NG": "Nigeria",
+  "NL": "Netherlands",
+  "NO": "Norway",
+  "NZ": "New Zealand",
+  "OM": "Oman",
+  "PA": "Panama",
+  "PE": "Peru",
+  "PF": "French Polynesia",
+  "PH": "Philippines",
+  "PK": "Pakistan",
+  "PL": "Poland",
+  "PR": "Puerto Rico",
+  "PT": "Portugal",
+  "QA": "Qatar",
+  "RE": "Réunion",
+  "RO": "Romania",
+  "RS": "Serbia",
+  "RU": "Russia",
+  "RW": "Rwanda",
+  "SA": "Saudi Arabia",
+  "SD": "Sudan",
+  "SE": "Sweden",
+  "SG": "Singapore",
+  "SI": "Slovenia",
+  "SK": "Slovakia",
+  "SL": "Sierra Leone",
+  "SN": "Senegal",
+  "SS": "South Sudan",
+  "ST": "Sao Tome and Principe",
+  "SZ": "Eswatini",
+  "TG": "Togo",
+  "TH": "Thailand",
+  "TN": "Tunisia",
+  "TR": "Türkiye",
+  "TT": "Trinidad and Tobago",
+  "TW": "Taiwan",
+  "TZ": "Tanzania, United Republic of",
+  "UA": "Ukraine",
+  "UG": "Uganda",
+  "US": "United States",
+  "UY": "Uruguay",
+  "UZ": "Uzbekistan",
+  "VE": "Venezuela, Bolivarian Republic of",
+  "VN": "Viet Nam",
+  "ZA": "South Africa",
+  "ZM": "Zambia",
+  "ZW": "Zimbabwe"
+ }
+}

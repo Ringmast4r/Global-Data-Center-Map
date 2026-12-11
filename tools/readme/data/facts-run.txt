@@ -1,0 +1,30 @@
+ 18,110  data centers, after 7,647 duplicates were removed from 25,757 collected
+  4,180  operators
+    152  countries and territories, written 345 different ways
+  6,131  with a place on the map (33.9%), at 3,701 different points
+    483  with no country named
+
+  United States   ##################################  8,818
+  United Kingdom  ###                                   747
+  Germany         ##                                    585
+  France          ##                                    558
+  China           ##                                    548
+  Netherlands     ##                                    493
+  Canada          ##                                    464
+  Australia       ##                                    396
+  India           #                                     343
+  Brazil          #                                     298
+
+  datacenters.csv       CSV           1.7 MB   18,110
+  datacenters.xlsx      Excel         1.0 MB   18,110
+  datacenters.json      JSON          4.9 MB   18,110
+  datacenters.geojson   GeoJSON       1.7 MB    6,131
+  datacenters.kml       KML           1.1 MB    6,131
+  datacenters.tsv       TSV           1.7 MB   18,110
+  datacenters.xml       XML           4.6 MB   18,110
+  datacenters.db        SQLite        2.0 MB   18,110
+  datacenters.parquet   Parquet       0.8 MB   18,110
+  datacenters.sql       SQL           3.9 MB   18,110
+  datacenters.yaml      YAML          3.2 MB   18,110
+  datacenters-table.md  Markdown      1.4 MB   18,110
+  datacenters_raw.json  JSON (raw)    5.4 MB   25,757

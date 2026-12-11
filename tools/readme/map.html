@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Global // Data Center Map: the dataset on a flat map</title>
+<!-- capture_map.py films this page. It draws data/points.json (every place in the dataset that has coordinates) and flies over it:
+     the whole world, North America, Europe, East Asia, and back. show(t) draws the moment t seconds after the start.
+     The numbers in the corner are counted from the points inside the picture at that moment. Nothing is typed here by hand. -->
+<style>
+  @font-face { font-family: 'Cinzel Decorative'; font-weight: 700; src: url(vendor/fonts/CinzelDecorative-Bold.ttf); }
+  @font-face { font-family: 'DM Mono'; font-weight: 400; src: url(vendor/fonts/DMMono-Regular.ttf); }
+  @font-face { font-family: 'DM Mono'; font-weight: 500; src: url(vendor/fonts/DMMono-Medium.ttf); }
+  html, body { margin: 0; background: #04070c; }
+  .frame { position: relative; width: 1200px; height: 660px; overflow: hidden; font: 400 13px/1 'DM Mono', monospace; color: #dfe8f2; }
+  canvas { position: absolute; left: 0; top: 0; }
+  .shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(2,4,8,.86) 0, rgba(2,4,8,0) 84px), radial-gradient(900px 520px at 50% 46%, transparent 55%, rgba(2,4,8,.72) 100%); }
+  .top { position: absolute; left: 26px; top: 22px; display: flex; align-items: baseline; gap: 14px; text-shadow: 0 0 8px #000, 0 0 16px #000; }
+  .top b { font: 700 23px/1 'Cinzel Decorative', serif; letter-spacing: .04em; color: #fff; text-shadow: 0 0 22px rgba(143,182,230,.8), 0 0 8px #000; }
+  .top b i { font-style: normal; color: #a9cbf2; padding: 0 .1em; }
+  .top span { font-weight: 500; letter-spacing: .12em; text-transform: uppercase; color: #a9cbf2; }
+  .where { position: absolute; right: 26px; top: 26px; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; color: #a9cbf2; text-shadow: 0 0 8px #000, 0 0 16px #000; }
+  .card { position: absolute; left: 26px; bottom: 24px; width: 318px; padding: 16px 18px 14px; border-radius: 12px; background: rgba(6,10,16,.84);
+    box-shadow: 0 0 0 1.5px rgba(143,182,230,.34), 0 22px 40px -18px #000, 0 0 70px -20px rgba(143,182,230,.55); }
+  .card small { display: block; font-weight: 500; font-size: 11.5px; letter-spacing: .2em; text-transform: uppercase; color: #a9cbf2; }
+  .card strong { display: block; margin: 9px 0 3px; font: 700 34px/1 'Cinzel Decorative', serif; color: #fff; text-shadow: 0 0 22px rgba(255,200,120,.55); }
+  .card em { display: block; font-style: normal; color: #b6c4d4; padding-bottom: 12px; border-bottom: 1px solid rgba(143,182,230,.18); }
+  .card div { display: flex; justify-content: space-between; margin-top: 9px; color: #dfe8f2; }
+  .card div b { font-weight: 500; color: #ffd596; }
+  .scale { position: absolute; right: 26px; bottom: 26px; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; color: #8497ab; text-shadow: 0 0 8px #000, 0 0 16px #000; }
+</style>
+</head>
+<body>
+<div class="frame">
+  <canvas id="map" width="1200" height="660"></canvas>
+  <div class="shade"></div>
+  <div class="top"><b>Global<i>//</i>Data Center Map</b><span id="total"></span></div>
+  <div class="where" id="where"></div>
+  <div class="card"><small>In this picture</small><strong id="n"></strong><em id="places"></em><span id="lands"></span></div>
+  <div class="scale" id="scale"></div>
+</div>
+<script type="module">
+  import { loadMap, drawMap } from './map.js';
+  const map = await loadMap(), canvas = document.getElementById('map'), x = canvas.getContext('2d'), W = canvas.width, H = canvas.height;
+  const $ = id => document.getElementById(id), num = n => n.toLocaleString('en-US');
+  $('total').textContent = `${num(map.facts.located)} data centers at ${num(map.facts.places)} places`;
+
+  // the flight: where the middle of the picture is and how far in, at which second. Between two stops it eases in and out.
+  const STOPS = [
+    [0.0, { lon: 12, lat: 14, zoom: 1.0, name: 'The whole world' }], [1.2, { lon: 12, lat: 14, zoom: 1.0, name: 'The whole world' }],
+    [3.4, { lon: -97, lat: 38, zoom: 3.5, name: 'North America' }], [4.6, { lon: -97, lat: 38, zoom: 3.5, name: 'North America' }],
+    [6.8, { lon: 9, lat: 49.5, zoom: 5.4, name: 'Europe' }], [8.0, { lon: 9, lat: 49.5, zoom: 5.4, name: 'Europe' }],
+    [10.2, { lon: 114, lat: 20, zoom: 3.0, name: 'East and South-East Asia' }], [11.4, { lon: 114, lat: 20, zoom: 3.0, name: 'East and South-East Asia' }],
+    [13.4, { lon: 12, lat: 14, zoom: 1.0, name: 'The whole world' }], [14.4, { lon: 12, lat: 14, zoom: 1.0, name: 'The whole world' }]];
+  window.length = STOPS[STOPS.length - 1][0];
+  const ease = u => u * u * u * (u * (6 * u - 15) + 10);
+  function viewAt(t) {
+    let i = 0; while (i < STOPS.length - 2 && t >= STOPS[i + 1][0]) i++;
+    const [t0, a] = STOPS[i], [t1, b] = STOPS[i + 1], u = ease(Math.min(1, Math.max(0, (t - t0) / (t1 - t0))));
+    // the zoom eases on a ratio, so flying in feels as fast as flying out; a long flight pulls back in the middle
+    const far = Math.hypot(b.lon - a.lon, b.lat - a.lat), lift = 1 - 0.55 * Math.sin(Math.PI * u) * Math.min(1, far / 150);
+    return { lon: a.lon + (b.lon - a.lon) * u, lat: a.lat + (b.lat - a.lat) * u, zoom: Math.exp(Math.log(a.zoom) + (Math.log(b.zoom) - Math.log(a.zoom)) * u) * lift,
+             name: u < 0.5 ? a.name : b.name, moving: a.name !== b.name && u > 0.04 && u < 0.96 };
+  }
+  window.show = t => {
+    const v = viewAt(t), seen = drawMap(x, W, H, v, map);
+    $('n').textContent = num(seen.facilities);
+    $('places').textContent = `data centers at ${num(seen.places)} places`;
+    $('lands').innerHTML = Object.entries(seen.by).sort((a, b) => b[1] - a[1]).slice(0, 4)
+      .map(([c, n]) => `<div><span>${map.facts.country_names[c]}</span><b>${num(n)}</b></div>`).join('');
+    $('where').textContent = v.moving ? '' : v.name;
+    $('scale').textContent = `${Math.abs(v.lat).toFixed(1)}° ${v.lat >= 0 ? 'N' : 'S'}  ${Math.abs(v.lon).toFixed(1)}° ${v.lon >= 0 ? 'E' : 'W'}  ·  ${v.zoom.toFixed(1)}x`;
+  };
+  show(0);
+  document.body.dataset.ready = '1';
+</script>
+</body>
+</html>

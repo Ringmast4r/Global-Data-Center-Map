@@ -1,0 +1,7 @@
+The pictures in this folder are not under the licence of the dataset.
+
+The top hat, the globe, the film of the map and the tiles belong to Ringmast4r. You may show them when you write about this
+project or link to it. Please don't use them for anything else, don't change them and don't sell them.
+
+The two typefaces in them, Cinzel Decorative and DM Mono, are under the SIL Open Font License (see tools/readme/vendor/fonts).
+The shape of the land comes from Natural Earth (naturalearthdata.com), which is in the public domain.

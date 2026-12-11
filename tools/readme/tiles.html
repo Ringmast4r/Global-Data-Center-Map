@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Global // Data Center Map: the README tiles</title>
+<!-- One tile for each thing the repository gives you, and the strip at the foot. capture_tiles.py photographs them at 2x on a
+     transparent page. Nothing in the windows is typed here by hand:
+       data/facts.json      every number, counted by facts.py from the dataset
+       data/facts-run.txt   what facts.py printed
+       data/sql-run.txt     two questions put to datacenters.db, and its answers
+       data/points.json     the points of the map in the first tile, drawn by map.js
+       the licence window   lines of the LICENSE file, handed in by capture_tiles.py -->
+<style>
+  @font-face { font-family: 'Cinzel Decorative'; font-weight: 700; src: url(vendor/fonts/CinzelDecorative-Bold.ttf); }
+  @font-face { font-family: 'DM Mono'; font-weight: 400; src: url(vendor/fonts/DMMono-Regular.ttf); }
+  @font-face { font-family: 'DM Mono'; font-weight: 500; src: url(vendor/fonts/DMMono-Medium.ttf); }
+  :root { --accent: #3B526D; --light: #8FB6E6; --hot: #a9cbf2; --warm: #ffd596; --ink: #eef3fa; --soft: #b6c4d4; }
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 20px; width: 1240px; background: #000; color: var(--ink); font: 400 16px/1.6 'DM Mono', monospace; display: grid; gap: 24px; }
+  .tile { position: relative; width: 1200px; height: 400px; overflow: hidden; border-radius: 26px; border: 1.5px solid rgba(143,182,230,.34);
+    background: radial-gradient(620px 300px at var(--gx, 70%) 74%, rgba(59,82,109,.78), transparent 72%), linear-gradient(180deg, #04070b 0%, #080f18 62%, #04070b 100%); }
+  .tile > canvas, .foot > canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .text { position: absolute; left: 50px; top: 0; bottom: 0; width: 478px; display: flex; flex-direction: column; justify-content: center; z-index: 3; }
+  .flip .text { left: auto; right: 44px; }
+  .no { font-weight: 500; font-size: 14px; line-height: 1; letter-spacing: .20em; color: var(--hot); }
+  .no b { font-weight: 500; color: var(--soft); padding: 0 .15em; }
+  h3 { margin: 16px 0 14px; font: 700 35px/1.10 'Cinzel Decorative', serif; letter-spacing: .01em; color: #fff; text-shadow: 0 0 26px rgba(143,182,230,.70), 0 2px 0 rgba(0,0,0,.5); }
+  p { margin: 0; color: var(--soft); font-size: 15.5px; line-height: 1.58; letter-spacing: -.012em; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+  .chips span { font-weight: 500; font-size: 13px; line-height: 1; padding: 8px 11px; border-radius: 7px; color: #dcebff; background: rgba(143,182,230,.13); border: 1px solid rgba(143,182,230,.58); white-space: nowrap; }
+  .stage { position: absolute; right: 22px; top: 0; bottom: 0; width: 640px; perspective: 1500px; perspective-origin: 50% 45%; z-index: 2; }
+  .flip .stage { right: auto; left: 22px; }
+  .win { position: absolute; border-radius: 12px; overflow: hidden; background: #060a10; transform: rotateX(4deg) rotateY(-11deg);
+    box-shadow: 0 0 0 1.5px rgba(160,196,240,.38), 0 44px 50px -22px #000, 0 0 90px -14px rgba(143,182,230,.62); }
+  .flip .win { transform: rotateX(4deg) rotateY(11deg); }
+  .bar { height: 28px; display: flex; align-items: center; gap: 7px; padding: 0 12px; background: linear-gradient(180deg, #16202c, #0d151e); border-bottom: 1px solid rgba(160,196,240,.20); }
+  .bar i { width: 9px; height: 9px; border-radius: 50%; background: #2e3f52; flex: none; }
+  .bar i:first-child { background: var(--light); box-shadow: 0 0 7px var(--light); }
+  .bar span { margin-left: 8px; font-weight: 500; font-size: 11.5px; line-height: 1; color: #a3bcd8; white-space: nowrap; }
+  .win canvas { display: block; }
+  pre { margin: 0; padding: 12px 14px 14px; font: 400 11.2px/1.50 'DM Mono', monospace; color: #dfe8f2; white-space: pre; overflow: hidden; }
+  pre u { text-decoration: none; color: var(--hot); }
+  pre b { font-weight: 500; color: #fff; }
+  pre s { text-decoration: none; color: var(--warm); }
+  pre i { font-style: normal; color: #7f93a8; }
+  .list { padding: 10px 18px 12px; }
+  .list div { display: flex; align-items: baseline; gap: 12px; font-size: 12.2px; line-height: 1.80; white-space: nowrap; border-bottom: 1px solid rgba(160,196,240,.10); }
+  .list div:last-child { border-bottom: 0; }
+  .list span { flex: 1; color: #dfe8f2; overflow: hidden; }
+  .list em { font-style: normal; width: 92px; color: var(--hot); }
+  .list b { font-weight: 500; width: 52px; text-align: right; color: var(--warm); }
+  .list.who div { line-height: 2.06; font-size: 13px; }
+  .list.who span { flex: none; width: 190px; }
+  .list.who u { flex: 1; height: 7px; align-self: center; border-radius: 4px; background: linear-gradient(90deg, rgba(255,213,150,.95) var(--w), rgba(143,182,230,.12) var(--w)); }
+  .win::after { content: ""; position: absolute; inset: 0; background: linear-gradient(120deg, rgba(255,255,255,.09), transparent 32%); pointer-events: none; }
+  .foot { position: relative; width: 1200px; height: 190px; overflow: hidden; border-radius: 26px; border: 1.5px solid rgba(143,182,230,.34);
+    background: radial-gradient(520px 170px at 24% 82%, rgba(59,82,109,.85), transparent 72%), linear-gradient(180deg, #04070b 0%, #080f18 70%, #04070b 100%); }
+  .foot img { position: absolute; left: 96px; top: 10px; height: 170px; z-index: 2; }
+  .foot div { position: absolute; left: 430px; right: 40px; top: 0; bottom: 0; z-index: 2; display: flex; flex-direction: column; justify-content: center; }
+  .foot strong { font: 700 32px/1 'Cinzel Decorative', serif; letter-spacing: .03em; color: #fff; text-shadow: 0 0 24px rgba(143,182,230,.80); white-space: nowrap; }
+  .foot strong em { font-style: normal; color: var(--hot); padding: 0 .1em; }
+  .foot small { margin-top: 17px; font-weight: 500; font-size: 13px; line-height: 1; letter-spacing: .15em; text-transform: uppercase; color: var(--soft); white-space: nowrap; }
+  .foot small em { font-style: normal; color: var(--hot); padding: 0 .35em; }
+</style>
+</head>
+<body>
+
+<section class="tile" id="tile-map">
+  <div class="text">
+    <div class="no">01 <b>//</b> the_map</div>
+    <h3>A light at every place</h3>
+    <p>Every data center with coordinates is a point you can put on a map. The GeoJSON and KML files open as they are in QGIS, Mapbox, ArcGIS, Leaflet and Google Earth.</p>
+    <div class="chips"><span data-n="located"> on the map</span><span data-n="places"> places</span><span data-n="countries"> countries and territories</span></div>
+  </div>
+  <div class="stage">
+    <div class="win" style="left: 26px; top: 30px; width: 596px"><div class="bar"><i></i><i></i><i></i><span>datacenters.geojson, every point</span></div><canvas id="world" width="1192" height="620" style="width: 596px; height: 310px"></canvas></div>
+  </div>
+</section>
+
+<section class="tile flip" id="tile-formats">
+  <div class="text">
+    <div class="no">02 <b>//</b> downloads</div>
+    <h3>One dataset, thirteen files</h3>
+    <p>The same list in every format people ask for, so it opens in whatever you already use: a spreadsheet, a notebook, a database, a GIS or a text editor.</p>
+    <div class="chips"><span>12 formats</span><span data-n="facilities"> rows in each list</span><span>no sign-up</span></div>
+  </div>
+  <div class="stage">
+    <div class="win" style="left: 14px; top: 20px; width: 604px"><div class="bar"><i></i><i></i><i></i><span>the files at the top of this repository</span></div><div class="list" id="files"></div></div>
+  </div>
+</section>
+
+<section class="tile" id="tile-counted">
+  <div class="text">
+    <div class="no">03 <b>//</b> counted_not_claimed</div>
+    <h3>Counted, not claimed</h3>
+    <p>A script reads the files and prints what is in them. Every number on this page comes from that run, and you can run it again. The collection before duplicates were removed is in the repository too.</p>
+    <div class="chips"><span data-n="facilities"> data centers</span><span data-n="operators"> operators</span><span data-n="raw"> collected</span></div>
+  </div>
+  <div class="stage">
+    <div class="win" style="left: 22px; top: 34px; width: 604px"><div class="bar"><i></i><i></i><i></i><span>python tools/readme/facts.py</span></div><pre id="run" style="font-size: 11.6px"></pre></div>
+  </div>
+</section>
+
+<section class="tile flip" id="tile-operators">
+  <div class="text">
+    <div class="no">04 <b>//</b> who_runs_them</div>
+    <h3>Who runs them</h3>
+    <p>Each data center carries the name of its operator, from the largest clouds and carriers to single buildings. Names are kept as they were collected, so one company can appear under two spellings.</p>
+    <div class="chips"><span data-n="operators"> operators</span><span id="first"></span></div>
+  </div>
+  <div class="stage">
+    <div class="win" style="left: 14px; top: 38px; width: 604px"><div class="bar"><i></i><i></i><i></i><span>datacenters.json, the ten operators with the most sites</span></div><div class="list who" id="who"></div></div>
+  </div>
+</section>
+
+<section class="tile" id="tile-sql">
+  <div class="text">
+    <div class="no">05 <b>//</b> ask_it</div>
+    <h3>Ask it in SQL</h3>
+    <p>The SQLite file is the whole list in one table. Open it with any SQLite program and ask: who has the most sites in a country, where one operator is, what stands in one city.</p>
+    <div class="chips"><span>SQLite</span><span>no server</span><span>also as .sql and Parquet</span></div>
+  </div>
+  <div class="stage">
+    <div class="win" style="left: 22px; top: 22px; width: 604px"><div class="bar"><i></i><i></i><i></i><span>sqlite3 datacenters.db</span></div><pre id="sql" style="font-size: 10.6px"></pre></div>
+  </div>
+</section>
+
+<section class="tile flip" id="tile-licence">
+  <div class="text">
+    <div class="no">06 <b>//</b> licence</div>
+    <h3>Free to use. Credit it.</h3>
+    <p>Research papers, articles, maps, internal tools, commercial products: all allowed, with no need to ask. The one condition is a credit line where the data is shown.</p>
+    <div class="chips"><span>attribution</span><span>commercial use allowed</span><span>no permission needed</span></div>
+  </div>
+  <div class="stage">
+    <div class="win" style="left: 14px; top: 26px; width: 604px"><div class="bar"><i></i><i></i><i></i><span>LICENSE</span></div><pre id="licence" style="font-size: 10.8px"></pre></div>
+  </div>
+</section>
+
+<section class="foot" id="foot">
+  <img id="cut" alt="">
+  <div><strong>Global<em>//</em>Data Center Map</strong><small>Ringmast4r<em>·</em>use it<em>·</em>credit it</small></div>
+</section>
+
+<script type="module">
+  import { loadMap, drawMap } from './map.js';
+  const map = await loadMap(), facts = map.facts, num = n => n.toLocaleString('en-US');
+  const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+  const rand = a => () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+
+  // the picture behind every tile: a globe of thin lines rising from the bottom edge, and lights in the air
+  document.querySelectorAll('.tile, .foot').forEach((tile, k) => {
+    const foot = tile.className === 'foot', W = 1200, H = tile.offsetHeight, c = document.createElement('canvas'), x = c.getContext('2d'), r = rand(90 + k * 7);
+    const gx = foot ? 0.24 : tile.classList.contains('flip') ? 0.30 : 0.70;
+    tile.style.setProperty('--gx', gx * 100 + '%');
+    c.width = W * 2; c.height = H * 2; x.scale(2, 2); tile.prepend(c);
+    const cx = W * gx, cy = H * (foot ? 1.02 : 0.96), R = foot ? 200 : 300;
+    x.lineWidth = 1.2;
+    for (let i = 0; i < 6; i++) {                                   // lines of longitude
+      x.beginPath(); x.ellipse(cx, cy, R * Math.abs(Math.sin(i * Math.PI / 6 + 0.26)), R, 0, 0, Math.PI * 2);
+      x.strokeStyle = `rgba(143,182,230,${0.10 + 0.03 * i})`; x.stroke();
+    }
+    for (const lat of [-60, -30, 0, 30, 60]) {                      // lines of latitude
+      const y = cy - R * Math.sin(lat * Math.PI / 180), w = R * Math.cos(lat * Math.PI / 180);
+      x.beginPath(); x.ellipse(cx, y, w, w * 0.16, 0, 0, Math.PI * 2); x.strokeStyle = 'rgba(143,182,230,.15)'; x.stroke();
+    }
+    x.beginPath(); x.arc(cx, cy, R, 0, Math.PI * 2); x.strokeStyle = 'rgba(143,182,230,.30)'; x.lineWidth = 1.5; x.stroke();
+    for (let i = 0; i < (foot ? 50 : 90); i++) {
+      const px = W * (gx + (r() + r() - 1) * 0.62), py = H * (0.05 + 0.92 * r()), s = 0.6 + 2.2 * r() ** 3, warm = r() < 0.4, g = x.createRadialGradient(px, py, 0, px, py, s * 3);
+      g.addColorStop(0, warm ? `rgba(255,${214 + 30 * r()},160,${0.35 + 0.5 * r()})` : `rgba(${205 + 50 * r()},228,255,${0.35 + 0.5 * r()})`);
+      g.addColorStop(0.3, warm ? 'rgba(250,176,74,.26)' : 'rgba(143,182,230,.28)'); g.addColorStop(1, 'rgba(143,182,230,0)'); x.fillStyle = g; x.fillRect(px - 9, py - 9, 18, 18);
+    }
+  });
+
+  // the numbers in the chips
+  for (const chip of document.querySelectorAll('[data-n]')) chip.textContent = num(facts[chip.dataset.n]) + chip.textContent;
+  document.getElementById('first').textContent = `${facts.top_operators[0][0]}: ${num(facts.top_operators[0][1])} sites`;
+
+  // 01: the map, the whole world
+  const world = document.getElementById('world'), wx = world.getContext('2d'); wx.scale(2, 2);
+  drawMap(wx, 596, 310, { lon: 12, lat: 18, zoom: 1, lamp: 0.55 }, map);
+
+  // 02: the thirteen files
+  document.getElementById('files').innerHTML = facts.files.map(f =>
+    `<div><span>${f.file}</span><em>${f.format}</em><i style="font-style: normal; width: 58px; text-align: right; color: #7f93a8">${(f.bytes / 1e6).toFixed(1)} MB</i><b>${num(f.records)}</b></div>`).join('');
+
+  // 03: what facts.py printed, to the end of the list of countries
+  const run = (await (await fetch('data/facts-run.txt')).text()).split('\n');
+  document.getElementById('run').innerHTML = run.slice(0, run.findIndex(l => l.includes('datacenters.csv')) - 1)
+    .map(l => esc(l).replace(/^(\s*[\d,]+)(  .*)$/, '<b>$1</b>$2').replace(/^(  \S.*?)(#+)(\s+)([\d,]+)$/, '$1<s>$2</s>$3<b>$4</b>')).join('\n');
+
+  // 04: the ten operators with the most sites
+  const most = facts.top_operators[0][1];
+  document.getElementById('who').innerHTML = facts.top_operators.slice(0, 10).map(([name, n]) =>
+    `<div><span>${esc(name)}</span><u style="--w: ${(100 * n / most).toFixed(1)}%"></u><b>${num(n)}</b></div>`).join('');
+
+  // 05: two questions and their answers
+  document.getElementById('sql').innerHTML = (await (await fetch('data/sql-run.txt')).text()).trimEnd().split('\n')
+    .map(l => /^(sqlite>|   \.\.\.>)/.test(l) ? '<u>' + esc(l.slice(0, 7)) + '</u><b>' + esc(l.slice(7)) + '</b>' : esc(l).replace(/(\s+)(\d+)$/, '$1<s>$2</s>')).join('\n');
+
+  // 06: the licence, from the file itself
+  window.licence = text => {
+    const lines = text.split('\n'), from = lines.findIndex(l => l.startsWith('PERMISSION TO USE')), to = lines.findIndex(l => l.trim().startsWith('In academic work'));
+    document.getElementById('licence').innerHTML = lines.slice(from, to).join('\n').trimEnd().split('\n')
+      .map(l => esc(l).replace(/^([A-Z][A-Z -]+)$/, '<u>$1</u>').replace(/^(\s{7}\S.*)$/, '<s>$1</s>').replace(/^(1\. ATTRIBUTION IS REQUIRED\.)/, '<b>$1</b>')).join('\n');
+  };
+
+  // nothing may be cut off: the capture stops when a text is wider or taller than its window
+  window.tooBig = () => [...document.querySelectorAll('pre, .list span')].filter(p => p.scrollWidth > p.clientWidth + 1)
+    .map(p => p.textContent.slice(0, 50) + ': ' + p.scrollWidth + ' > ' + p.clientWidth)
+    .concat([...document.querySelectorAll('.tile .win')].filter(w => w.offsetTop + w.offsetHeight > 392).map(w => w.closest('.tile').id + ': window ends at ' + (w.offsetTop + w.offsetHeight)));
+  document.body.dataset.ready = '1';
+</script>
+</body>
+</html>

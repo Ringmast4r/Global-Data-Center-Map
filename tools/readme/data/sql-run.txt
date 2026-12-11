@@ -1,0 +1,20 @@
+sqlite> SELECT company, COUNT(*) AS sites FROM datacenters
+   ...> WHERE country = 'Germany'
+   ...> GROUP BY company ORDER BY sites DESC LIMIT 6;
+euNetworks                           36
+Equinix                              24
+T-Systems International GmbH         17
+Digital Realty                       17
+Interxion                            15
+EXA Infrastructure                   14
+
+sqlite> SELECT country, COUNT(*) AS sites FROM datacenters
+   ...> WHERE company = 'Equinix'
+   ...> GROUP BY country ORDER BY sites DESC LIMIT 6;
+United States                       188
+United Kingdom                       27
+Japan                                26
+Germany                              24
+Australia                            24
+Netherlands                          23
+
